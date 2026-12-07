@@ -69,3 +69,49 @@ stages:
       md5: 0184eb79fef80efe856d2f4a802202e1.dir
       size: 275780
       nfiles: 3
+  train_baseline:
+    cmd: python -m churn.stages.train_baseline
+    deps:
+    - path: artifacts/preprocessor.joblib
+      hash: md5
+      md5: dfb4b53ea5c916e418c5bcaa5af729ba
+      size: 8269
+    - path: data/features
+      hash: md5
+      md5: 0184eb79fef80efe856d2f4a802202e1.dir
+      size: 275780
+      nfiles: 3
+    - path: data/processed
+      hash: md5
+      md5: 10cecc75a5b3bef45bcc7bf59d1eb6e0.dir
+      size: 167170
+      nfiles: 3
+    - path: src/churn/models
+      hash: md5
+      md5: 45314ddf133f913f9c9d217595c8bb88.dir
+      size: 3172
+      nfiles: 4
+    - path: src/churn/schema.py
+      hash: md5
+      md5: a44f0374b545006a56afecbec68a8edb
+      size: 1063
+    - path: src/churn/stages/train_baseline.py
+      hash: md5
+      md5: 4a687bb0028f2693479adb82ea28bda7
+      size: 2979
+    params:
+      params.yaml:
+        seed: 42
+        train.logreg:
+          C: 1.0
+          max_iter: 1000
+          class_weight: balanced
+    outs:
+    - path: artifacts/baseline_pipeline.joblib
+      hash: md5
+      md5: 001e8b124d59cf20b07f5efa5c1a0bb2
+      size: 11056
+    - path: reports/baseline_metrics.json
+      hash: md5
+      md5: a2ebecf15e31fa9d1731bb8c0420fb41
+      size: 208

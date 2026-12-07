@@ -41,11 +41,22 @@ class MlflowCfg(BaseModel):
     experiment: str = "churn"
 
 
+class LogregCfg(BaseModel):
+    C: float = Field(gt=0)
+    max_iter: int = Field(gt=0)
+    class_weight: str | None = None
+
+
+class TrainCfg(BaseModel):
+    logreg: LogregCfg
+
+
 class Params(BaseModel):
     seed: int
     data: DataCfg
     split: SplitCfg
     costs: CostCfg
+    train: TrainCfg
     mlflow: MlflowCfg = MlflowCfg()
 
     @staticmethod

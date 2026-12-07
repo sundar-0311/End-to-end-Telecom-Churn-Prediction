@@ -23,4 +23,21 @@ stages:
     outs:
       - data/features
       - artifacts/preprocessor.joblib
-# train and evaluate stages are added in Phases 4-5 and 7
+  train_baseline:
+    cmd: python -m churn.stages.train_baseline
+    deps:
+      - data/features
+      - data/processed
+      - artifacts/preprocessor.joblib
+      - src/churn/stages/train_baseline.py
+      - src/churn/models
+      - src/churn/schema.py
+    params:
+      - seed
+      - train.logreg
+    outs:
+      - artifacts/baseline_pipeline.joblib
+    metrics:
+      - reports/baseline_metrics.json:
+          cache: false
+# RF / XGBoost / LightGBM, threshold and evaluate stages are added in Phases 5 and 7

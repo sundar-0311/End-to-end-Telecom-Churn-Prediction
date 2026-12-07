@@ -20,5 +20,11 @@ costs:
   churn: 5000
   save_rate: 1.0
 
+train:
+  logreg:
+    C: 1.0
+    max_iter: 1000
+    class_weight: balanced   # handles the ~26% churn imbalance inside the model
+
 mlflow:
   experiment: churn
