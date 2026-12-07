@@ -1,0 +1,6 @@
+[core]
+    remote = storage
+['remote "storage"']
+    url = s3://telecom-churn-bucket0311/dvcstore
+    region = ap-south-1
+    profile = churn

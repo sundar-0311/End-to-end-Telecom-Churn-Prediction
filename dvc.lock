@@ -1,0 +1,71 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m churn.stages.prepare
+    deps:
+    - path: data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv
+      hash: md5
+      md5: 0f9de68e012bd3aed5fa7cdc9fc421af
+      size: 977501
+    - path: src/churn/data
+      hash: md5
+      md5: 9e238b83f22fc221c2fc63fbd0eee56b.dir
+      size: 9801
+      nfiles: 6
+    - path: src/churn/schema.py
+      hash: md5
+      md5: a44f0374b545006a56afecbec68a8edb
+      size: 1063
+    - path: src/churn/stages/prepare.py
+      hash: md5
+      md5: 2fc24f978ab58d8c515ed0ddeeefd434
+      size: 1427
+    params:
+      params.yaml:
+        seed: 42
+        split:
+          prod_holdout_frac: 0.3
+          test_frac: 0.2
+          val_frac: 0.2
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 10cecc75a5b3bef45bcc7bf59d1eb6e0.dir
+      size: 167170
+      nfiles: 3
+    - path: data/simulated
+      hash: md5
+      md5: 030744d680419b1e2a62992ac80f6864.dir
+      size: 67671
+      nfiles: 1
+  featurize:
+    cmd: python -m churn.stages.featurize
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 10cecc75a5b3bef45bcc7bf59d1eb6e0.dir
+      size: 167170
+      nfiles: 3
+    - path: src/churn/features
+      hash: md5
+      md5: 788b7203852930bbedf540a1550d4126.dir
+      size: 8780
+      nfiles: 8
+    - path: src/churn/schema.py
+      hash: md5
+      md5: a44f0374b545006a56afecbec68a8edb
+      size: 1063
+    - path: src/churn/stages/featurize.py
+      hash: md5
+      md5: 95ceeefdd0ca34a65ffecf7a8c1af4bf
+      size: 1814
+    outs:
+    - path: artifacts/preprocessor.joblib
+      hash: md5
+      md5: dfb4b53ea5c916e418c5bcaa5af729ba
+      size: 8269
+    - path: data/features
+      hash: md5
+      md5: 0184eb79fef80efe856d2f4a802202e1.dir
+      size: 275780
+      nfiles: 3

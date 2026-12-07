@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+*.egg-info/
+
+# Secrets
+.env
+*.pem
+kaggle.json
+
+# Raw download archive (the CSV itself is tracked by DVC, not Git)
+archive.zip
+
+# MLflow local store
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Note: data/, artifacts/ and model files are NOT listed here on purpose.
+# DVC writes its own .gitignore entries for tracked outputs, and a Git ignore
+# rule on the same path makes `dvc repro` fail.

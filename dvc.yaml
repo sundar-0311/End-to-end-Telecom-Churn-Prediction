@@ -1,0 +1,26 @@
+stages:
+  prepare:
+    cmd: python -m churn.stages.prepare
+    deps:
+      - data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv
+      - src/churn/stages/prepare.py
+      - src/churn/data
+      - src/churn/schema.py
+    params:
+      - seed
+      - split
+    outs:
+      - data/processed
+      - data/simulated
+
+  featurize:
+    cmd: python -m churn.stages.featurize
+    deps:
+      - data/processed
+      - src/churn/stages/featurize.py
+      - src/churn/features
+      - src/churn/schema.py
+    outs:
+      - data/features
+      - artifacts/preprocessor.joblib
+# train and evaluate stages are added in Phases 4-5 and 7

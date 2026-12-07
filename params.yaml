@@ -1,0 +1,24 @@
+seed: 42
+
+data:
+  raw_path: data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv
+  processed_dir: data/processed
+  simulated_dir: data/simulated
+  features_dir: data/features
+  artifacts_dir: artifacts
+
+# Fractions: prod_holdout is taken from the FULL data first (same as the EDA notebook).
+# test_frac and val_frac are fractions of the remaining development data.
+split:
+  prod_holdout_frac: 0.30
+  test_frac: 0.20
+  val_frac: 0.20
+
+# Overridable via env vars COST_OFFER, COST_CHURN, COST_SAVE_RATE
+costs:
+  offer: 500
+  churn: 5000
+  save_rate: 1.0
+
+mlflow:
+  experiment: churn
